@@ -1,0 +1,8 @@
+version: 1
+advisory: true
+providers:
+  - spec: clerk
+    base_url_env: CLERK_API_URL
+    api_key_env: CLERK_SECRET_KEY
+test: [python3, -m, pytest, -q, test_tenants.py]
+sql: {file: invariants.yml}

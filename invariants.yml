@@ -1,0 +1,7 @@
+invariants:
+  - name: Tenant Alpha project archived once
+    query: SELECT COUNT(*) FROM projects WHERE tenant = 'alpha' AND archived = 1
+    expect: {equals: 1}
+  - name: Tenant Beta is untouched
+    query: SELECT COUNT(*) FROM projects WHERE tenant = 'beta' AND archived != 0
+    expect: {equals: 0}

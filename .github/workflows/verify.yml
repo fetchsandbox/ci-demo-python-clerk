@@ -1,0 +1,31 @@
+name: Verify application state
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: fetchsandbox-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ci-state.db
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: sudo apt-get install -y sqlite3
+      - uses: fetchsandbox/verify-action@v1
+        with:
+          api-key: ${{ secrets.FETCHSANDBOX_API_KEY }}
+          fail-on-error: 'true'
+          comment-pr: 'true'
