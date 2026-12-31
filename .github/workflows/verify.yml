@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
+      FS_DEMO_BROKEN: '1'
       DATABASE_URL: ci-state.db
     steps:
       - uses: actions/checkout@v4
